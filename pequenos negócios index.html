@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>⭐ Fornecedores + Pequenos Negócios</title>
+  <!-- Font Awesome para ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0a0f1e 0%, #1a1f33 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* App container – vidro fosco com brilho */
+    .app-container {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 215, 0, 0.15);
+      padding: 24px 20px 32px;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* fundo decorativo com bolhas e gradiente */
+    .app-container::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 160%;
+      height: 160%;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 200, 50, 0.08) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(0, 200, 255, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* conteúdo acima do fundo */
+    .app-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* cabeçalho chamativo */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #0a0f1e;
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+    }
+
+    .logo-text {
+      color: white;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .logo-text span {
+      color: #fbbf24;
+    }
+
+    .badge {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      padding: 6px 14px;
+      border-radius: 60px;
+      color: #fbbf24;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge i {
+      font-size: 0.6rem;
+    }
+
+    /* cards de destaques */
+    .highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .highlight-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 16px 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .highlight-card i {
+      font-size: 2rem;
+      color: #fbbf24;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.3));
+    }
+
+    .highlight-card h4 {
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .highlight-card p {
+      color: #aab3d0;
+      font-size: 0.7rem;
+      font-weight: 400;
+    }
+
+    /* barra de busca */
+    .search-box {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 6px 6px 6px 20px;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      margin-bottom: 28px;
+      transition: 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+    }
+
+    .search-box i {
+      color: #8e99b9;
+      font-size: 1rem;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      padding: 14px 12px;
+      color: white;
+      font-size: 0.95rem;
+      width: 100%;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #7a84a8;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+
+    .search-box button {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: none;
+      border-radius: 60px;
+      padding: 12px 22px;
+      font-weight: 700;
+      color: #0a0f1e;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 6px 16px rgba(251, 191, 36, 0.3);
+      white-space: nowrap;
+    }
+
+    .search-box button i {
+      color: #0a0f1e;
+    }
+
+    .search-box button:active {
+      transform: scale(0.94);
+    }
+
+    /* lista de fornecedores / cards */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .section-title h3 {
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: -0.3px;
+    }
+
+    .section-title a {
+      color: #fbbf24;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      opacity: 0.8;
+    }
+
+    .fornecedor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .fornecedor-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .fornecedor-list::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.02);
+      border-radius: 10px;
+    }
+
+    .fornecedor-list::-webkit-scrollbar-thumb {
+      background: #fbbf24;
+      border-radius: 10px;
+    }
+
+    .fornecedor-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: 0.2s;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .fornecedor-card:hover {
+      background: rgba(255, 215, 0, 0.04);
+      border-color: rgba(255, 215, 0, 0.15);
+    }
+
+    .fornecedor-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #2a2f4a, #1c2138);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #fbbf24;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .fornecedor-info {
+      flex: 1;
+    }
+
+    .fornecedor-info h4 {
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fornecedor-info h4 small {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      font-size: 0.6rem;
+      padding: 2px 10px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    .fornecedor-info p {
+      color: #aab3d0;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .fornecedor-info p i {
+      color: #fbbf24;
+      width: 18px;
+      font-size: 0.75rem;
+    }
+
+    .fornecedor-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .fornecedor-actions button {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 40px;
+      padding: 8px 12px;
+      color: #d0d7ee;
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fornecedor-actions button i {
+      color: #fbbf24;
+      font-size: 0.7rem;
+    }
+
+    .fornecedor-actions button:active {
+      transform: scale(0.92);
+      background: rgba(251, 191, 36, 0.15);
+    }
+
+    /* Botão flutuante de ação */
+    .fab-section {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fab {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: none;
+      border-radius: 80px;
+      padding: 18px 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0a0f1e;
+      box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .fab i {
+      font-size: 1.2rem;
+    }
+
+    .fab:active {
+      transform: scale(0.94);
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4);
+    }
+
+    /* Rodapé com informações extras */
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      color: #6b7599;
+      font-size: 0.7rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note span i {
+      color: #fbbf24;
+      margin-right: 4px;
+    }
+
+    /* animação sutíl */
+    @keyframes glow {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    .glow-text {
+      animation: glow 3s infinite;
+    }
+
+    /* responsivo */
+    @media (max-width: 420px) {
+      .app-container {
+        padding: 16px;
+      }
+      .highlight-card i {
+        font-size: 1.6rem;
+      }
+      .search-box button span {
+        display: none;
+      }
+      .search-box button {
+        padding: 12px 16px;
+      }
+      .fornecedor-card {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="app-content">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-handshake"></i></div>
+        <div class="logo-text">For<span>ne</span>ce<span>+</span></div>
+      </div>
+      <div class="badge">
+        <i class="fas fa-store-alt"></i> Pequenos
+      </div>
+    </div>
+
+    <!-- Cards destaques -->
+    <div class="highlights">
+      <div class="highlight-card">
+        <i class="fas fa-shopping-bag"></i>
+        <h4>Comprar</h4>
+        <p>produtos locais</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-tags"></i>
+        <h4>Vender</h4>
+        <p>anuncie grátis</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-user-tie"></i>
+        <h4>Vendedores</h4>
+        <p>+100 ativos</p>
+      </div>
+      <div class="highlight-card">
+        <i class="fas fa-rocket"></i>
+        <h4>Empreitada</h4>
+        <p>parcerias</p>
+      </div>
+    </div>
+
+    <!-- Busca -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar fornecedor, produto... " id="searchInput">
+      <button id="searchBtn"><i class="fas fa-arrow-right"></i> <span>Buscar</span></button>
+    </div>
+
+    <!-- Lista de fornecedores (pequenos negócios) -->
+    <div class="section-title">
+      <h3><i class="fas fa-store" style="color:#fbbf24; margin-right: 8px;"></i>Fornecedores</h3>
+      <a href="#" id="refreshList"><i class="fas fa-sync-alt"></i> atualizar</a>
+    </div>
+
+    <div class="fornecedor-list" id="fornecedorList">
+      <!-- Cards serão injetados via JS -->
+    </div>
+
+    <!-- Botão de ação principal -->
+    <div class="fab-section">
+      <button class="fab" id="addFornecedorBtn">
+        <i class="fas fa-plus-circle"></i> Adicionar fornecedor
+      </button>
+    </div>
+
+    <!-- Rodapé com informações -->
+    <div class="footer-note">
+      <span><i class="fas fa-check-circle"></i> 100% funcional</span>
+      <span><i class="fas fa-star"></i> Pequenos negócios</span>
+      <span><i class="fas fa-hand-holding-heart"></i> empreitada</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- DADOS INICIAIS (pequenos negócios) ----------
+    let fornecedores = [
+      { id: 1, nome: "Mercearia do Zé", produto: "Alimentos & Bebidas", local: "Centro", contato: "(11) 9999-1111", tipo: "pequeno" },
+      { id: 2, nome: "Artesanato da Maria", produto: "Artesanato, Decoração", local: "Vila Nova", contato: "(11) 9888-2222", tipo: "pequeno" },
+      { id: 3, nome: "Eletro&Peças", produto: "Eletrônicos, Reparos", local: "Industrial", contato: "(11) 9777-3333", tipo: "pequeno" },
+      { id: 4, nome: "Moda Fitness", produto: "Vestuário, Acessórios", local: "Jardim", contato: "(11) 9666-4444", tipo: "pequeno" },
+      { id: 5, nome: "Padaria & Cia", produto: "Pães, Doces, Lanches", local: "Centro", contato: "(11) 9555-5555", tipo: "pequeno" },
+      { id: 6, nome: "Móveis Rústicos", produto: "Móveis planejados", local: "Bairro Alto", contato: "(11) 9444-6666", tipo: "pequeno" },
+    ];
+
+    // referências DOM
+    const listEl = document.getElementById('fornecedorList');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const refreshBtn = document.getElementById('refreshList');
+    const addBtn = document.getElementById('addFornecedorBtn');
+
+    // ícones randômicos para avatar
+    const icons = ['fa-store', 'fa-hand-sparkles', 'fa-tools', 'fa-tshirt', 'fa-bread-slice', 'fa-couch', 'fa-apple-alt', 'fa-paint-brush'];
+
+    // ---------- FUNÇÃO RENDER ----------
+    function renderFornecedores(filter = '') {
+      const term = filter.trim().toLowerCase();
+      let filtered = fornecedores;
+
+      if (term !== '') {
+        filtered = fornecedores.filter(f =>
+          f.nome.toLowerCase().includes(term) ||
+          f.produto.toLowerCase().includes(term) ||
+          f.local.toLowerCase().includes(term)
+        );
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div style="background:rgba(255,255,255,0.02); border-radius:30px; padding:30px 10px; text-align:center; color:#aab3d0; border:1px dashed rgba(255,215,0,0.15);">
+            <i class="fas fa-store-slash" style="font-size:2rem; color:#fbbf24; margin-bottom:10px; display:block;"></i>
+            Nenhum fornecedor encontrado. <br> <span style="font-size:0.8rem; color:#7a84a8;">Que tal adicionar um?</span>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      filtered.forEach((f, index) => {
+        const icon = icons[index % icons.length];
+        html += `
+          <div class="fornecedor-card" data-id="${f.id}">
+            <div class="fornecedor-avatar">
+              <i class="fas ${icon}"></i>
+            </div>
+            <div class="fornecedor-info">
+              <h4>
+                ${f.nome}
+                <small><i class="fas fa-check-circle" style="font-size:0.5rem;"></i> pequeno negócio</small>
+              </h4>
+              <p>
+                <span><i class="fas fa-tag"></i> ${f.produto}</span>
+                <span><i class="fas fa-map-pin"></i> ${f.local}</span>
+                <span><i class="fas fa-phone-alt"></i> ${f.contato}</span>
+              </p>
+            </div>
+            <div class="fornecedor-actions">
+              <button class="contact-btn" data-id="${f.id}"><i class="fas fa-comment-dots"></i></button>
+              <button class="delete-btn" data-id="${f.id}"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    // ---------- AÇÕES: deletar, contatar, adicionar ----------
+    function handleAction(e) {
+      const target = e.target.closest('button');
+      if (!target) return;
+
+      // deletar
+      if (target.classList.contains('delete-btn')) {
+        const id = parseInt(target.dataset.id);
+        if (confirm('Remover este fornecedor?')) {
+          fornecedores = fornecedores.filter(f => f.id !== id);
+          renderFornecedores(searchInput.value);
+        }
+        return;
+      }
+
+      // contatar (simulação)
+      if (target.classList.contains('contact-btn')) {
+        const id = parseInt(target.dataset.id);
+        const found = fornecedores.find(f => f.id === id);
+        if (found) {
+          alert(`📞 Contatar ${found.nome}:\n${found.contato}\n(Simulação de mensagem)`);
+        }
+        return;
+      }
+    }
+
+    // delegação de eventos na lista (para botões)
+    listEl.addEventListener('click', handleAction);
+
+    // ---------- ADICIONAR FORNECEDOR (pop-up simples) ----------
+    function adicionarFornecedor() {
+      const nome = prompt('🏪 Nome do pequeno negócio:');
+      if (!nome) return;
+      const produto = prompt('📦 Produto / serviço:') || 'Produtos diversos';
+      const local = prompt('📍 Localização:') || 'Região';
+      const contato = prompt('📱 Contato (telefone):') || '(00) 0000-0000';
+
+      const novo = {
+        id: Date.now(),
+        nome: nome,
+        produto: produto,
+        local: local,
+        contato: contato,
+        tipo: 'pequeno'
+      };
+
+      fornecedores.push(novo);
+      renderFornecedores(searchInput.value);
+      // rolar para o final (opcional)
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    // ---------- EVENTOS ----------
+    // Buscar
+    function performSearch() {
+      renderFornecedores(searchInput.value);
+    }
+
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') performSearch();
+    });
+
+    // Refresh (limpa busca e recarrega)
+    refreshBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      searchInput.value = '';
+      renderFornecedores('');
+    });
+
+    // Adicionar
+    addBtn.addEventListener('click', adicionarFornecedor);
+
+    // Extra: clique no badge "Pequenos" para mostrar só pequenos (já são todos, mas efeito)
+    document.querySelector('.badge')?.addEventListener('click', function() {
+      searchInput.value = 'pequeno';
+      renderFornecedores('pequeno');
+    });
+
+    // Inicializar
+    renderFornecedores('');
+
+    // (Opcional) mostrar número de fornecedores no rodapé
+    console.log('Fornecedores+ Pequenos Negócios carregado!');
+  })();
+</script>
+</body>
+</html>
